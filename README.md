@@ -1,15 +1,11 @@
 # 🪨 GRUG STACK™
-### 20 skills. 5 stages. The first `if` is free.
+### A five-stage workflow for agent-assisted software delivery
 
-You are one prompt away from becoming the kind of engineer who can explain what changed. No subscription. No Discord tier. No synthetic LinkedIn case study.
+GRUG STACK is a repo-local toolkit for scoping, implementing, verifying, and reviewing changes. It includes 20 focused skills and one entry point that runs them in sequence.
 
-**Actual product:** an English-language, repo-local playbook for shipping and reviewing boring, understandable code. Bring one small change. Leave with a tight diff, evidence, and fewer things called `Manager`.
+## Human approval
 
-## Introducing Human-in-the-Loop™ Enterprise
-
-We replaced “fire and forget” with **Enter and Regret Less™**. Every press of Enter is now a **Heartstroke-Backed Value Event**. Productivity graph sold separately.
-
-There are two actual human gates: approve the behavior and tradeoff before a non-trivial implementation, and approve release after seeing the exact diff, evidence, and residual risk. The agent can handle routine reversible work between the gates. Pressing Enter is optional; understanding what you approved is not.
+For non-trivial implementation, agree on the intended behavior, main tradeoff, and verification plan before editing. Before release, review the exact revision, check results, and remaining risks. The agent can handle routine, reversible work between those decisions. Approval requires an explicit decision; a reply or keypress alone does not count.
 
 ## Start here
 
@@ -24,11 +20,11 @@ ask only when the answer changes the outcome, and report at most three findings.
 | --- | --- |
 | 01 Intent | What changes, what stays put, and which repo pattern fits |
 | 02 Build | The diff is small and the rule lives in the right place |
-| 03 Verify | The behavior works, with real check results and named gaps |
-| 04 Review | Findings explain consequences instead of expressing vibes |
+| 03 Verify | The behavior is supported by test results and known gaps |
+| 04 Review | Findings identify consequences and propose actionable fixes |
 | 05 Ship | Evidence matches the current head; the next owner is clear |
 
-The runner checks all twenty; an irrelevant check gets a one-line **N/A**, not a new meeting. A decision question comes with a recommendation. No blocker means the review ends, rather than inventing a sixth stage called Alignment.
+The runner evaluates all twenty checks and marks irrelevant ones **N/A** with a reason. When a decision changes the outcome, it asks one question and gives a recommendation. The review ends when there are no outstanding blockers.
 
 ## The catalogue
 
@@ -62,23 +58,22 @@ The runner checks all twenty; an irrelevant check gets a one-line **N/A**, not a
 - [grug-rollback-stunt-double](.agents/skills/grug-rollback-stunt-double/SKILL.md) · Make reversibility concrete before a deployment
 - [grug-handoff-one-liner](.agents/skills/grug-handoff-one-liner/SKILL.md) · Hand off tested work without making people read a scroll
 
-## Executive dashboard (fictional demo data)
+## Measuring outcomes
 
-These numbers are made up for the parody. They do not measure anyone's team, savings, or performance.
+Start with comparable PRs. Record the repository, change size, sample count, observation window, and whether the workflow was used. There is no measured baseline yet.
 
-| KPI | Demo | How we managed to get a number |
-| --- | ---: | --- |
-| Keystroke ROI™ | 8.0 checks per Enter | 48 green checks ÷ 6 Heartstroke-Backed Value Events. No Enter means N/A, not infinite ROI. |
-| Abstraction Avoidance Index™ | 75% | 9 of 12 proposed abstractions never made it into the diff. The other three had receipts. |
-| Human-in-the-Loop Telemetry & Return (HILT-R)™ | 87.5% | 7 of 8 prompts got a human response. A reply is not necessarily a decision; please do not put that on the slide. |
-| Synergy Burn Rate™ | 3,200 tokens / if | 12,800 tokens ÷ 4 new conditionals. Up is expensive, but the arrow is green. |
+| Metric | Definition |
+| --- | --- |
+| Human review and rework time | Median minutes a person spends reviewing and requesting or making corrections per PR. Exclude unattended agent and CI time. |
+| Post-merge correction rate | Share of merged PRs that need a corrective change or revert within a fixed follow-up window. |
+| HILT-R (Human-in-the-Loop Response Rate) | Required decision requests that receive an explicit response, divided by all required decision requests. Report the counts and distinguish approval from rejection. |
+| Check coverage | Applicable checks backed by evidence, divided by all applicable checks. Report blocked and not-applicable checks separately. |
 
-To measure something real, compare like-sized PRs on human review + rework minutes and the share that needed a corrective change after merge. Keep the denominator and observation window visible.
+Compare review time and correction rate together: a faster review is not an improvement if more defects escape. Use decision response rate and check coverage to diagnose where the workflow stalls or lacks evidence.
 
-## What we borrowed
+## References and influences
 
 - [Lauren Tan’s pstack](https://cursor.com/marketplace/cursor/pstack): restate intent, sketch boundaries before code, and verify blast radius rather than claiming confidence. See the upstream skills `architect` and `blast-radius`.
 - [Matt Pocock’s skills](https://github.com/mattpocock/skills): focused decision questions, behavior-first tests, and a distinct review pass (`grill-me`, `tdd`, `code-review`).
 - Internal engineering skills informed the format: activation criteria, executable steps, and a concrete output. This repo includes no internal code or project material. The skills are original; no upstream code or prompts are bundled, and no upstream tool is required.
 
-**Eligibility:** Everyone except Jüri may use this. Jüri is already the acceptance test. *(This is a joke, not an access rule.)*
