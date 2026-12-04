@@ -5,7 +5,7 @@ description: "Walk a coding change or review through five stages and twenty chec
 
 # GRUG STACK™
 
-Run the stages in order. Visit all twenty checks: each gets PASS, N/A with a reason, or BLOCKED with what is missing. Combine checks supported by the same evidence. For an existing PR, inspect rather than rewrite the diff unless asked. For a small fix, keep the full checklist short.
+Run the stages in order. Visit all twenty checks. Use the fixed report fields and evidence rules below, even when several checks share the same evidence. For an existing PR, inspect rather than rewrite the diff unless asked. For a small fix, keep the full checklist short.
 
 ## Before editing
 
@@ -43,6 +43,28 @@ If a missing business rule, interface decision, permission or irreversible side 
 - [grug-rollback-stunt-double](../grug-rollback-stunt-double/SKILL.md): Make reversibility concrete before a deployment.
 - [grug-handoff-one-liner](../grug-handoff-one-liner/SKILL.md): Hand off tested work without making people read a scroll.
 
+## Output contract
+
+Use the same order and fields on every run:
+
+1. `Mode: review | implementation`, `Revision: <SHA or working tree>`, `Verdict: READY | CHANGES_REQUIRED | BLOCKED`.
+2. Checklist with one row per skill, in the order above: `check_id | status | evidence`. The ID is the linked skill name. Don't repeat evidence if another row already cites it; point to that row.
+3. `Findings`: up to three material findings, most consequential first. Use `severity | file:line | consequence | smallest fix`. Severity is `blocker` or `risk`. Label any requested style suggestions as optional and keep them separate. If more than three material findings exist, state the remaining count without declaring the review complete. Write `none` if there are no findings.
+4. `Decision needed`: one question, recommendation, alternative, consequence, and decision owner; otherwise `none`. Write `Next: <owner — action>` or `Next: none`.
+
+| Status | Evidence rule |
+| --- | --- |
+| `PASS` | Cite a relevant file and line, a command that ran and passed (label supplied results as such), or a confirmed decision. |
+| `FAIL` | Cite a confirmed discrepancy or failed check and its observed consequence. |
+| `BLOCKED` | State what is missing or unavailable, what remains unverified, and who or what can unblock it. Do not equate an unrun check with a failed test. |
+| `N/A` | Give a scope reason. An applicable check with missing evidence is `BLOCKED`, not `N/A`. |
+
+Use `CHANGES_REQUIRED` when a confirmed defect or failed required check needs a fix; this takes precedence over `BLOCKED` at the report level, but list every blocked row. Otherwise use `BLOCKED` when a required check or decision is unresolved. Use `READY` only when there are no confirmed blockers and every required check has passed or is genuinely not applicable. A non-blocking risk or style preference alone does not change the verdict. `READY` is readiness for the current task, not release approval.
+
+Only ask a decision question after checking sources available in scope. Ask if the answer changes the behavior, implementation choice, or accepted risk. If multiple decisions are missing, ask about the earliest one that affects the rest; reassess after the reply.
+
+See [repeatability fixtures](../../../evals/repeatability.md) for expected outcomes.
+
 ## Finish
 
-Return a compact stage summary backed by paths and check results, plus any blocker and its owner. In coaching mode, show the smallest fix and let the author make it. For review-only work, never push, merge or deploy. For implementation work, show the exact revision, checks, and residual risk before asking for release authorization; never treat an acknowledgment or silence as approval. If no blocker remains, stop.
+In coaching mode, show the smallest fix and let the author make it. For review-only work, never push, merge or deploy. For implementation work, show the exact revision, checks, and residual risk before asking for release authorization; never treat an acknowledgment or silence as approval. If no blocker remains, stop.
